@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajit Thale · Data Engineer (GCP)</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f5;
+            color: #1e2b37;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0,30,50,0.3);
+            overflow: hidden;
+        }
+
+        /* header - deep tech slate */
+        .header {
+            background: linear-gradient(150deg, #0f2a3f, #1b3f5c);
+            color: white;
+            padding: 2.2rem 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .header .subhead {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: #c4dbe9;
+        }
+
+        .header .subhead i {
+            color: #70b8e0;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1.6rem 0 0.5rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge i {
+            color: #87cfee;
+        }
+
+        /* main grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 0;
+        }
+
+        /* left sidebar */
+        .sidebar {
+            background: #f0f6fc;
+            padding: 2rem 2rem 2rem 2rem;
+            border-right: 1px solid #d3e2ee;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #1d5575;
+            margin: 2rem 0 1rem 0;
+            border-bottom: 2px solid #b5d1e3;
+            padding-bottom: 0.4rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .info-item {
+            margin: 1.1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-item i {
+            color: #1f6e93;
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .info-item a, .info-item span {
+            color: #153e55;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+            color: #0b5f8b;
+        }
+
+        .skill-tag {
+            background: white;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            margin: 0.2rem 0.2rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #144e6b;
+            border: 1px solid #bfd8ec;
+        }
+
+        .skill-tag i {
+            margin-right: 4px;
+            color: #1d6996;
+        }
+
+        .tools-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .cert-line {
+            font-size: 0.95rem;
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .cert-line i {
+            color: #1a6b94;
+            width: 20px;
+        }
+
+        /* right content */
+        .content {
+            padding: 2rem 2.5rem 2.5rem 2.5rem;
+            background: white;
+        }
+
+        .content .section-title {
+            margin-top: 1rem;
+            color: #1e5777;
+        }
+
+        .profile-text {
+            background: #e6f2fa;
+            padding: 1.4rem 2rem;
+            border-radius: 24px;
+            border-left: 6px solid #2b7aa2;
+            font-size: 1rem;
+            color: #0f3d57;
+            margin-bottom: 1.8rem;
+            font-weight: 400;
+        }
+
+        /* project cards (exactly matching resume) */
+        .project-card {
+            border: 1px solid #d9e9f5;
+            border-radius: 20px;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 1.5rem;
+            transition: 0.15s;
+            background: #ffffff;
+        }
+
+        .project-card:hover {
+            border-color: #9bc2da;
+            background: #f7fcff;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #154459;
+        }
+
+        .project-header i {
+            font-size: 1.5rem;
+            color: #247ba0;
+        }
+
+        .project-links {
+            margin-left: auto;
+            font-size: 0.9rem;
+        }
+        .project-links a {
+            color: #1f6b96;
+            text-decoration: none;
+            border-bottom: 1px dotted;
+        }
+        .project-links a:hover {
+            color: #013a57;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.8rem;
+            margin: 0.6rem 0 0.9rem 0;
+        }
+
+        .project-tags span {
+            background: #e2eff9;
+            font-size: 0.74rem;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #0c4b69;
+            letter-spacing: 0.01em;
+        }
+
+        .project-description {
+            color: #1a4d68;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-description ul {
+            margin-top: 6px;
+            margin-left: 1.2rem;
+            list-style-type: disc;
+            color: #124b65;
+        }
+        .project-description li {
+            margin: 0.3rem 0;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, #bdd8ec, #ffffff);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin: 0.8rem 0;
+        }
+        .edu-item .degree {
+            font-weight: 700;
+            color: #14455f;
+        }
+        .edu-item .year {
+            color: #3f6e8c;
+            font-size: 0.9rem;
+        }
+        .edu-detail {
+            color: #1b506b;
+            font-size: 0.95rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            padding: 1.2rem;
+            color: #577e99;
+            background: #fafdff;
+            border-top: 1px solid #cde0ed;
+        }
+        .availability {
+            background: #dbeefb;
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            margin-top: 1.2rem;
+            color: #09435c;
+        }
+        .availability i {
+            color: #2e7d32;
+            margin-right: 6px;
+        }
+        @media (max-width: 750px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .sidebar { border-right: 0; border-bottom: 1px solid #cfdbe8; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- header with name and location exactly as resume -->
+    <div class="header">
+        <h1>AJIT THALE</h1>
+        <div class="subhead">
+            <i class="fas fa-map-marker-alt"></i> Pune 
+            <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+            <span><i class="fas fa-envelope"></i> thaleajit291@gmail.com</span>
+            <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+            <span><i class="fas fa-phone-alt"></i> 9422053465</span>
+            <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+            <span><i class="fab fa-linkedin"></i> /in/ajitthale</span>
+        </div>
+        <div class="badge-container">
+            <span class="badge"><i class="fab fa-google"></i> GCP (BigQuery, Dataproc, Pub/Sub)</span>
+            <span class="badge"><i class="fas fa-code"></i> Python</span>
+            <span class="badge"><i class="fas fa-database"></i> SQL</span>
+            <span class="badge"><i class="fas fa-fire"></i> PySpark</span>
+            <span class="badge"><i class="fas fa-exchange-alt"></i> ETL/ELT</span>
+            <span class="badge"><i class="fas fa-cloud"></i> Airflow</span>
+            <span class="badge"><i class="fas fa-chart-line"></i> Power BI</span>
+        </div>
+    </div>
+    
+    <div class="main-grid">
+        <!-- left sidebar (contact, skills, education) -->
+        <div class="sidebar">
+            <!-- direct contact from resume -->
+            <div class="section-title"><i class="fas fa-address-card"></i> contact</div>
+            <div class="info-item"><i class="fas fa-phone-alt"></i><span>9422053465</span></div>
+            <div class="info-item"><i class="fab fa-linkedin"></i><a href="https://thaleajit291@gmail.com" target="_blank">thaleajit291@gmail.com</a></div>
+           <div class="info-item"><i class="fab fa-linkedin"></i><a href="https://linkedin.com/in/ajitthale" target="_blank">linkedin.com/in/ajitthale</a></div>
+            <div class="info-item"><i class="fab fa-github"></i><a href="https://github.com/aj1120" target="_blank">github.com/aj1120</a></div>
+            <div class="availability"><i class="fas fa-briefcase"></i> open to data engineer roles</div>
+            
+            <!-- technical skills (detailed from resume) -->
+            <div class="section-title"><i class="fas fa-cogs"></i> technical skills</div>
+            <div class="tools-wrapper">
+                <span class="skill-tag"><i class="fas fa-cloud"></i> GCP (GCS, Pub/Sub, Cloud Fun)</span>
+                <span class="skill-tag"><i class="fas fa-cubes"></i> BigQuery, Cloud SQL</span>
+                <span class="skill-tag"><i class="fas fa-bolt"></i> PySpark, Dataproc</span>
+                <span class="skill-tag"><i class="fas fa-water"></i> Dataflow, ETL pipelines</span>
+                <span class="skill-tag"><i class="fas fa-layer-group"></i> Data Lakehouse, Data modeling</span>
+                <span class="skill-tag"><i class="fas fa-code-branch"></i> Apache Airflow</span>
+                <span class="skill-tag"><i class="fas fa-robot"></i> GitHub Actions, CI/CD</span>
+                <span class="skill-tag"><i class="fas fa-chart-bar"></i> Power BI, Visualization</span>
+                <span class="skill-tag"><i class="fab fa-python"></i> Python (Pandas, NumPy)</span>
+                <span class="skill-tag"><i class="fas fa-code"></i> MySQL, SQL</span>
+                <span class="skill-tag"><i class="fas fa-tools"></i> Git, Cloud Build</span>
+            </div>
+            
+            <!-- certifications / languages (from resume) -->
+            <div class="section-title"><i class="fas fa-certificate"></i> highlights</div>
+            <div class="cert-line"><i class="fas fa-check-circle"></i> GCP Data Engineer (hands‑on)</div>
+            <div class="cert-line"><i class="fas fa-check-circle"></i> Medallion architecture</div>
+            <div class="cert-line"><i class="fas fa-check-circle"></i> CI/CD with GitHub Actions</div>
+            
+            <!-- education -->
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> education</div>
+            <div class="edu-item">
+                <span class="degree">B.Tech (Computer Science)</span>
+                <span class="year">2021–2025</span>
+            </div>
+            <div class="edu-detail">Dr. Babasaheb Ambedkar Technological University, Lonere</div>
+            
+            <!-- languages -->
+            <div class="section-title"><i class="fas fa-language"></i> languages</div>
+            <div class="cert-line"><i class="fas fa-comment"></i> English, Hindi, Marathi</div>
+        </div>
+        
+        <!-- right content: summary, projects (exactly as resume) -->
+        <div class="content">
+            <!-- professional summary (worded from resume) -->
+            <div class="profile-text">
+                <i class="fas fa-quote-left" style="margin-right: 6px;"></i>
+                Aspiring GCP Data Engineer with hands-on experience in BigQuery, Dataproc, Pub/Sub, and Airflow,
+                skilled in Python, PySpark and SQL for building ETL workflows and data transformations. Demonstrated
+                expertise in cloud-native architectures, data lake design, and automation of data pipelines to drive data-driven
+                decision-making.
+            </div>
+            
+            <!-- PROJECTS section (exactly as resume, with clickable github links) -->
+            <div class="section-title"><i class="fas fa-code-branch"></i> projects</div>
+            
+            <!-- Healthcare Data Pipeline -->
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Healthcare Data Pipeline</h3>
+                    <div class="project-links">
+                        <a href="https://github.com/aj1120/healthcare" target="_blank"><i class="fab fa-github"></i> repo</a>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span>GCS</span><span>BigQuery</span><span>Dataproc</span><span>PySpark</span><span>Airflow</span><span>Cloud Build</span>
+                </div>
+                <div class="project-description">
+                    <ul>
+                        <li>Architect a Centralized Data Lake using GCS and BigQuery for processing structured and unstructured healthcare data.</li>
+                        <li>Build a scalable data pipeline with Dataproc & PySpark for processing patient health data.</li>
+                        <li>Implemented Medallion Architecture to optimize analytics and decision-making.</li>
+                        <li>Automated ETL workflows with Apache Airflow integrating Cloud SQL.</li>
+                        <li>Automated build and deployment workflows using Google Cloud Build, reducing manual intervention in CI/CD pipelines.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Credit Card Transaction Data Pipeline (second project) -->
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Credit Card Transaction Data Pipeline</h3>
+                    <div class="project-links">
+                        <a href="https://github.com/aj1120/credit-card-analysis" target="_blank"><i class="fab fa-github"></i> repo</a>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span>GCP</span><span>Airflow</span><span>Dataproc</span><span>PySpark</span><span>BigQuery</span><span>GitHub Actions</span>
+                </div>
+                <div class="project-description">
+                    <ul>
+                        <li>Build a data pipeline on Google Cloud Platform to process and analyze large volumes of credit card transaction data.</li>
+                        <li>Orchestrated ETL workflows using Apache Airflow and automated data ingestion from GCS to BigQuery.</li>
+                        <li>Leveraged Dataproc for distributed environment using PySpark for data transformation and aggregation to detect anomalies and spending trends.</li>
+                        <li>Designed and optimized SQL queries in BigQuery for analytics and reporting.</li>
+                        <li>Implemented CI/CD pipeline using GitHub Actions for automated DAG deployment and code quality checks.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- additional note for clarity: includes all resume points -->
+            <div style="background: #f0f8ff; border-radius: 14px; padding: 0.8rem 1.2rem; margin-top: 0.5rem; font-size: 0.9rem; border: 1px solid #cce1f0;">
+                <i class="fas fa-check-circle" style="color: #1f8b4c;"></i> <strong>Toolkit emphasized:</strong> GCS, Pub/Sub, Cloud Functions, Dataproc, BigQuery, Airflow, PySpark, Cloud Build, GitHub Actions.
+            </div>
+            
+            <!-- extra line to show CI/CD & automation experience -->
+            <hr>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: space-between; font-size: 0.95rem;">
+                <div><i class="fas fa-google"></i> <strong>GCP services</strong> BigQuery, Dataproc, Pub/Sub, Cloud Composer</div>
+                <div><i class="fas fa-code-branch"></i> <strong>CI/CD</strong> Cloud Build · GitHub Actions</div>
+                <div><i class="fas fa-chart-pie"></i> <strong>Visualization</strong> Power BI</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- footer with github references -->
+    <div class="footer-note">
+        <i class="fab fa-github"></i> github.com/aj1120/healthcare  ·  github.com/aj1120/credit-card-analysis  —  <i class="fas fa-sync-alt"></i> </div>
+</div>
+</body>
+</html>
